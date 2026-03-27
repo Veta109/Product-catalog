@@ -1,0 +1,18 @@
+$Inter: ("SemiBold", 600), ("Bold", 700);
+$Poppins: ("Regular", 400), ("Medium", 500), ("SemiBold", 600);
+
+@each $name, $weight in $Poppins {
+    @font-face {
+        font-family: "Poppins";
+        src: url("../fonts/Poppins-#{$name}.ttf");
+        font-weight: $weight;
+    }
+}
+
+@each $name, $weight in $Inter {
+    @font-face {
+        font-family: "Inter";
+        src: url("../fonts/Inter_24pt-#{$name}.ttf");
+        font-weight: $weight;
+    }
+}

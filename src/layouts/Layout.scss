@@ -1,0 +1,19 @@
+@use "../assets/scss/mixin.scss" as *;
+
+.layout-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    background: #fff;
+
+    &__content {
+        flex: 1 1 auto;
+        width: 100%;
+        padding: 24px 0 40px;
+
+        @include media(560) {
+            padding: 16px 0 28px;
+        }
+    }
+}

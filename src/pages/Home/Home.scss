@@ -1,0 +1,37 @@
+@use "../../assets/scss/mixin.scss" as *;
+
+.home__sorts {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__label,
+  &-label {
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    color: #222;
+  }
+
+  &__select,
+  &-select {
+    min-width: 220px;
+    padding: 10px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+  }
+
+  @include media(560) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    &__select,
+    &-select {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}

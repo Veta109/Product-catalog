@@ -1,0 +1,25 @@
+@use "./mixin.scss" as *;
+@import "./fonts.scss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+  outline: none;
+  border: none;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+}
+
+.container{
+  margin: 0 auto;
+  padding: 0 15px;
+  max-width: 1200px;
+  width: 100%;
+
+  @include media(560) {
+    padding: 0 12px;
+  }
+}

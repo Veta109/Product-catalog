@@ -1,0 +1,211 @@
+@use "../../assets/scss/mixin.scss" as *;
+
+.banner {
+    width: 100%;
+    margin-bottom: 15px;
+
+    &__mark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+
+        &-symbol {
+            display: block;
+            width: 20px;
+            height: 40px;
+            border-radius: 0 4px 4px 0;
+            background: #db4444;
+        }
+
+        &-text {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: #db4444;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 30px;
+        min-height: 520px;
+
+        @include media(900) {
+            grid-template-columns: 1fr;
+            grid-template-rows: none;
+            min-height: 0;
+        }
+
+        @include media(520) {
+            gap: 16px;
+        }
+    }
+
+    &__subgrid {
+        grid-column: 2;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        min-height: 0;
+
+        @include media(900) {
+            grid-column: 1;
+            grid-row: auto;
+            grid-template-columns: 1fr;
+        }
+
+        @include media(520) {
+            gap: 16px;
+        }
+    }
+
+    &__card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 240px;
+        padding: 24px;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 0.15) 0%,
+                rgba(0, 0, 0, 0.55) 65%,
+                rgba(0, 0, 0, 0.75) 100%
+            );
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        &-1 {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            min-height: 0;
+
+            @include media(900) {
+                grid-column: 1;
+                grid-row: auto;
+                min-height: 360px;
+            }
+
+            @include media(520) {
+                min-height: 300px;
+            }
+        }
+
+        &-2 {
+            grid-column: 2;
+            grid-row: 1;
+            min-height: 0;
+
+            @include media(900) {
+                grid-column: 1;
+                grid-row: auto;
+                min-height: 280px;
+            }
+
+            @include media(520) {
+                min-height: 240px;
+            }
+        }
+
+        &-3 {
+            @include media(900) {
+                min-height: 260px;
+            }
+
+            @include media(520) {
+                min-height: 220px;
+            }
+        }
+
+        &-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 86%;
+            height: 86%;
+            object-fit: contain;
+            object-position: center;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        &-1 &-img {
+            object-fit: contain;
+            object-position: 80% 60%;
+        }
+
+        &-2 &-img {
+            object-fit: cover;
+            object-position: 70% 30%;
+        }
+
+        &-content {
+            position: relative;
+            z-index: 1;
+            max-width: 280px;
+
+            @include media(520) {
+                max-width: 100%;
+            }
+        }
+
+        &-title {
+            font-family: "Inter", sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+
+            @include media(520) {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+        }
+
+        &-desc {
+            font-family: "Poppins", sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #fafafa;
+            margin-bottom: 16px;
+
+            @include media(520) {
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+        }
+
+        &-link {
+            font-family: "Poppins", sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 1.25;
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+
+            @include media(520) {
+                font-size: 14px;
+            }
+
+            &:hover {
+                color: #df5858;
+            }
+        }
+    }
+}
